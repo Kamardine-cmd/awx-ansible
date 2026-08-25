@@ -1,0 +1,3 @@
+- name: Message autre système
+  ansible.builtin.debug:
+    msg: "Ce serveur utilise un autre système"

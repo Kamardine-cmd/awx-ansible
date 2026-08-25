@@ -1,0 +1,16 @@
+
+    
+
+- name: Installer Curl
+  ansible.builtin.apt:
+    name: "{{ item }}"
+    state: present
+    #update_cache: true
+  
+  loop:
+    - curl
+    - vim
+
+- name: Afficher un Message
+  ansible.builtin.debug:
+    msg: "Les installations sont terminées"

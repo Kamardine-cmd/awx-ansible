@@ -1,11 +1,30 @@
+# ---
+# - name: Premier exercice sur les templates
+#   hosts: web
+#   become: true
+
+#   tasks:
+
+#     - name: Générer le fichier de configuration
+#       ansible.builtin.template:
+#         src: templates/serveur.conf.j2
+#         dest: /tmp/serveur.conf
+
+
+
 ---
-- name: Premier exercice sur les templates
+- name: Test du module template
   hosts: web
   become: true
 
+  vars:
+    nginx_port: 8080
+    server_name: serveur-test.local
+
   tasks:
 
-    - name: Générer le fichier de configuration
+    - name: Générer la configuration nginx
       ansible.builtin.template:
-        src: templates/serveur.conf.j2
-        dest: /tmp/serveur.conf
+        src: templates/nginx-test.conf.j2
+        dest: /tmp/nginx-test.conf
+        mode: '0644'

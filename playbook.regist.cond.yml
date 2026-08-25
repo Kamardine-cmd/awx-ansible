@@ -2,23 +2,44 @@
   hosts: web
   become: true
 
+  # tasks:
+
+  #   - name: Récupérer le hostname
+  #     ansible.builtin.command:
+  #       cmd: hostname
+  #     register: resultat_hostname
+
+  #   - name: Afficher le hostname
+  #     ansible.builtin.debug:
+  #       msg: "Le serveur est {{ resultat_hostname.stdout }}"
+
+  #   - name: Message si c'est comore-worker
+  #     ansible.builtin.debug:
+  #       msg: "C'est bien le serveur attendu"
+  #     when: resultat_hostname.stdout == "comore-worker"
+
+  #   - name: Message si ce n'est pas comore-worker
+  #     ansible.builtin.debug:
+  #       msg: "ATTENTION : serveur inattendu"
+  #     when: resultat_hostname.stdout != "comore-worker"
+
+
+  
+
   tasks:
 
-    - name: Récupérer le hostname
+    - name: Vérifier si le répertoire existe
       ansible.builtin.command:
-        cmd: hostname
-      register: resultat_hostname
+        cmd: ls /etc
+      register: resultat_ls
+      ignore_errors: true
 
-    - name: Afficher le hostname
+    - name: Commande réussie
       ansible.builtin.debug:
-        msg: "Le serveur est {{ resultat_hostname.stdout }}"
+        msg: "La commande ls a réussi"
+      when: resultat_ls.rc == 0
 
-    - name: Message si c'est comore-worker
+    - name: Commande échouée
       ansible.builtin.debug:
-        msg: "C'est bien le serveur attendu"
-      when: resultat_hostname.stdout == "comore-worker"
-
-    - name: Message si ce n'est pas comore-worker
-      ansible.builtin.debug:
-        msg: "ATTENTION : serveur inattendu"
-      when: resultat_hostname.stdout != "comore-worker"
+        msg: "La commande ls a échoué"
+      when: resultat_ls.rc != 0

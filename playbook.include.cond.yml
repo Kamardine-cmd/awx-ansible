@@ -1,0 +1,13 @@
+- name: Include conditionnel
+  hosts: web
+  become: true
+
+  tasks:
+
+    - name: Charger les tâches Debian
+      ansible.builtin.include_tasks: tasks.debian.yml
+      when: ansible_os_family == "Debian"
+
+    - name: Charger les tâches autres systèmes
+      ansible.builtin.include_tasks: tasks.no.debian.yml
+      when: ansible_os_family != "Debian"

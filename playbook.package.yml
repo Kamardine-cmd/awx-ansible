@@ -1,0 +1,16 @@
+---
+- name: Test du module package
+  hosts: web
+  become: true
+
+  tasks:
+
+    - name: Installer curl
+      ansible.builtin.package:
+        name: curl
+        state: present
+
+    - name: Installer vim
+      ansible.builtin.package:
+        name: vim
+        state: present

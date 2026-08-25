@@ -1,0 +1,12 @@
+---
+- name: Test du module lineinfile
+  hosts: web
+  become: true
+
+  tasks:
+
+    - name: Modifier le port
+      ansible.builtin.lineinfile:
+        path: /tmp/nginx-test.conf
+        regexp: '^    listen'
+        line: '    listen 9090;'

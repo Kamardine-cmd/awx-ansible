@@ -1,0 +1,12 @@
+---
+- name: Gestion du service nginx
+  hosts: web
+  become: true
+
+  tasks:
+
+    - name: Démarrer nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true

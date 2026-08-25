@@ -1,0 +1,10 @@
+# nginx_port: 80
+# nginx_package: nginx
+
+
+nginx_port: 8080
+nginx_server_name: serveur-test.local
+nginx_ssl: false
+
+#cette section permet de definir des variables par defaut pour ansible
+#elles ont la priorité la plus basse et l'utilisateur peut les changer selon ses besoins

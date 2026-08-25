@@ -1,0 +1,38 @@
+---
+- name: Installation des packages
+  ansible.builtin.apt:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - curl
+    - vim
+
+- name: Installer nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    #update_cache: true
+
+  tags:
+    - installation      #c'est optionnel, identifier facilement la tache lors du lancement
+  
+- name: Configurer nginx
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/nginx.conf
+
+  tags:
+    - configuration       #c'est optionnel, identifier facilement la tache lors du lancement (avec --tags nom)
+                          # --skip-tags nom_tache (pour executer en ignorant cette tache)
+
+  
+
+- name: Démarrer nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+  notify: Redémarrer nginx
+
+  tags:
+    - service

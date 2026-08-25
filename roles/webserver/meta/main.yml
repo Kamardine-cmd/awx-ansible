@@ -1,0 +1,12 @@
+#metamain.yml contient notamment les métadonnées du rôle et peut déclarer ses dépendances avec d'autres rôles.
+
+#imaginons que le role application depend du role database:
+
+#Le rôle application peut avoir besoin que database soit exécuté avant lui.
+
+# ---
+# dependencies:
+#   - role: database
+
+
+  #cela signifie que pour utiliser le rôle application, le rôle database doit également être exécuté

@@ -1,0 +1,12 @@
+---
+- name: Test du module copy
+  hosts: web
+  become: true
+
+  tasks:
+
+    - name: Copier un fichier de test
+      ansible.builtin.copy:
+        src: message.txt
+        dest: /tmp/message.txt
+        mode: '0644'

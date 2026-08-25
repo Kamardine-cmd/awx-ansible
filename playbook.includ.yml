@@ -1,0 +1,8 @@
+- name: Utilisation de include.tasks
+  hosts: web
+  become: True
+
+
+  tasks:
+    - name: Charger les taches d'installation
+      ansible.builtin.include_tasks: task.installation.yml

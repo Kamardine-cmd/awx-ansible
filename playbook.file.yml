@@ -1,0 +1,21 @@
+---
+- name: Test du module file
+  hosts: web
+  become: true
+
+  tasks:
+
+    - name: Créer le répertoire
+      ansible.builtin.file:
+        path: /tmp/ansible-test
+        state: directory
+
+    - name: Créer le fichier
+      ansible.builtin.file:
+        path: /tmp/ansible-test/message.txt
+        state: touch
+
+    - name: Supprimer le fichier
+      ansible.builtin.file:
+        path: /tmp/ansible-test/message.txt
+        state: absent

@@ -2,13 +2,45 @@
   hosts: web
   become: True
 
+
+    # - name: recuperer le hostname
+    #   ansible.builtin.command:
+    #     cmd: hostname
+    #   register: resultat_hostname
+
+    # - name: Afficher le resultat_hostname
+    #   ansible.builtin.debug:
+    #     var: resultat_hostname
+
+ 
   tasks:
-    - name: recuperer le hostname
-      ansible.builtin.command:
-        cmd: hostname
-      register: resultat_hostname
 
-    - name: Afficher le resultat_hostname
-      ansible.builtin.debug:
-        var: resultat_hostname
+    # - name: Vérifier uptime
+    #   ansible.builtin.command:
+    #     cmd: uptime
+    #   register: resultat_uptime
 
+    # - name: Afficher le résultat
+    #   ansible.builtin.debug:
+    #     msg: "{{ resultat_uptime.stdout }}"
+
+    # - name: Vérifier le fichier
+    #   ansible.builtin.stat:
+    #     path: /tmp/test.txt
+    #   register: fichier
+
+    # - name: Afficher si le fichier existe
+    #   ansible.builtin.debug:
+    #     msg: "Le fichier existe !"
+    #   when: fichier.stat.exists
+      
+      - name: Vérifier si curl est installé
+        ansible.builtin.command:
+          cmd: which curl
+        register: resultat_curl
+        ignore_errors: true
+
+      - name: Afficher le message
+        ansible.builtin.debug:
+          msg: "curl est installé sur le serveur"
+        when: resultat_curl.rc == 0

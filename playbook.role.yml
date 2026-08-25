@@ -1,0 +1,9 @@
+---
+- name: Utilisation du role webserver
+  hosts: web
+  become: True
+
+
+  roles:
+    - webserver 
+

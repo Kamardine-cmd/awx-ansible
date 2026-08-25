@@ -1,0 +1,35 @@
+nginx_mode: production
+
+server {
+    listen {{ nginx_port }};
+    server_name {{ nginx_server_name }};
+
+    {% if nginx_ssl %}
+    ssl on;
+    {% endif %}
+}
+
+
+{% if nginx_mode == "production" %}
+worker_processes 4;
+
+{% elif nginx_mode == "test" %}
+worker_processes 1;
+
+{% else %}
+worker_processes 2;
+
+{% endif %}
+
+
+
+
+nginx_servers:
+  - serveur1
+  - serveur2
+  - serveur3
+
+
+{% for serveur in nginx_servers %}
+server {{ serveur }};
+{% endfor %}
